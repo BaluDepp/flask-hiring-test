@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} Movement</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.movement_id.label(class_='form-label') }}
+    {{ form.movement_id(class_='form-control') }}
+  </div>
+  <div class="mb-3">
+    {{ form.timestamp.label(class_='form-label') }}
+    {{ form.timestamp(class_='form-control') }}
+    <div class="form-text">Format: YYYY-MM-DD HH:MM:SS (optional)</div>
+  </div>
+  <div class="mb-3">
+    {{ form.product_id.label(class_='form-label') }}
+    {{ form.product_id(class_='form-select') }}
+  </div>
+  <div class="mb-3">
+    {{ form.from_location.label(class_='form-label') }}
+    {{ form.from_location(class_='form-select') }}
+  </div>
+  <div class="mb-3">
+    {{ form.to_location.label(class_='form-label') }}
+    {{ form.to_location(class_='form-select') }}
+  </div>
+  <div class="mb-3">
+    {{ form.qty.label(class_='form-label') }}
+    {{ form.qty(class_='form-control') }}
+  </div>
+  <button class="btn btn-success">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('movements') }}">Cancel</a>
+</form>
+{% endblock %}
